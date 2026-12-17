@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- PHP installations: "Check for updates" fills one column per level (Patch ->, Minor ->, Major ->) with the target
+  version, marks the column of the chosen level, shows a summary with the zip of each target (or why there is
+  none) and updates the status bar. The confirmation of "Update checked" lists each installation with
+  "current -> target", the package and the branch / compiler change warnings; installations without a target
+  are listed apart and left alone.
+
 ## 0.1.0 (2026-12-17)
 
 First version.
