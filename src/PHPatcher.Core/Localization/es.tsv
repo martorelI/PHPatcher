@@ -1,0 +1,287 @@
+Unknown command: {0}	Comando desconocido: {0}
+--project is required.	Falta --project.
+Unknown level: {0} (none, patch, minor, major).	Nivel desconocido: {0} (none, patch, minor, major).
+Unknown audit threshold: {0} (critical, high, medium, low, none).	Umbral de auditoria desconocido: {0} (critical, high, medium, low, none).
+--commit must be current or branch.	--commit debe ser current o branch.
+--pr needs --commit branch and --push.	--pr necesita --commit branch y --push.
+The time limits are whole minutes from 1 to 720.	Los tiempos limite son minutos enteros de 1 a 720.
+There is no console to confirm the plan: add --yes to apply it, or --dry-run to only review it.	No hay consola para confirmar el plan: agrega --yes para aplicarlo, o --dry-run para solo revisarlo.
+Changes: {0}	Cambios: {0}
+No PHP installation was found.	No se encontro ninguna instalacion de PHP.
+Folder	Carpeta
+Version	Version
+Build	Compilacion
+Support	Soporte
+Installed by	Instalado por
+Found by	Encontrado por
+Problem	Problema
+Target ({0})	Destino ({0})
+--folder is required.	Falta --folder.
+Unknown level: {0} (patch, minor, major).	Nivel desconocido: {0} (patch, minor, major).
+There is no PHP in {0}.	No hay PHP en {0}.
+There is no console to confirm: add --yes.	No hay consola para confirmar: agrega --yes.
+Remove this PHP for good?	Eliminar este PHP definitivamente?
+Update this PHP at the level {0}?	Actualizar este PHP con el nivel {0}?
+(no backup)	(sin respaldo)
+composer.phar downloaded and verified: {0}	composer.phar descargado y verificado: {0}
+Validate and apply these {0} changes ({1})? [y/N] 	Validar y aplicar estos {0} cambios ({1})? [y/N] 
+Level	Nivel
+Result	Resultado
+Triggered by	Iniciado por
+yes	si
+none	ninguno
+Target	Destino
+Previous version	Version anterior
+Package	Paquete
+Current	Actual
+Change	Cambio
+Scope	Alcance
+Latest	Mas reciente
+In this level	En este nivel
+Project	Proyecto
+Tests	Pruebas
+direct	directa
+transitive	transitiva
+Kept frozen (branch versions, no numbers to judge): {0}	Se mantienen congelados (versiones de rama, sin numeros que evaluar): {0}
+Operation stopped by the operator.	Operacion detenida por el operador.
+Git was not found on the PATH: no commit was made.	No se encontro Git en el PATH: no se hizo commit.
+The project is not a Git repository: no commit was made.	El proyecto no es un repositorio Git: no se hizo commit.
+The branch {0} could not be created: no commit was made.	No se pudo crear la rama {0}: no se hizo commit.
+git commit failed: {0}	git commit fallo: {0}
+commit {0} on {1}	commit {0} en {1}
+git push failed: {0}	git push fallo: {0}
+pushed	enviado (push)
+the GitHub CLI (gh) was not found: no pull request was opened.	no se encontro GitHub CLI (gh): no se abrio pull request.
+gh pr create failed: {0}	gh pr create fallo: {0}
+pull request {0}	pull request {0}
+skipped by the operator (not recommended)	omitidas por el operador (no recomendado)
+auto-detect	deteccion automatica
+copy of the project	copia del proyecto
+, clean Composer cache	, cache de Composer limpia
+, shared Composer cache	, cache de Composer compartida
+{0} {1} - run {2}	{0} {1} - ejecucion {2}
+Project: {0}	Proyecto: {0}
+Level: {0} ({1}){2}	Nivel: {0} ({1}){2}
+ - review only, nothing is applied	 - solo revision, no se aplica nada
+Triggered by: {0}	Iniciado por: {0}
+Preflight	Verificacion previa
+The project folder does not exist: {0}	La carpeta del proyecto no existe: {0}
+There is no composer.json in {0}.	No hay composer.json en {0}.
+There is no composer.lock in {0}: the dependencies must be locked (composer update) before a controlled update.	No hay composer.lock en {0}: las dependencias deben estar fijadas (composer update) antes de una actualizacion controlada.
+composer.json or composer.lock is not valid JSON: {0}	composer.json o composer.lock no es un JSON valido: {0}
+PHP did not start ({0}).	PHP no arranco ({0}).
+Composer did not start.	Composer no arranco.
+{0} locked packages	{0} paquetes fijados
+Isolated workspace	Espacio de trabajo aislado
+{0} files copied to {1} (not copied: {2})	{0} archivos copiados a {1} (no copiados: {2})
+Linked folder not copied: {0}	Carpeta enlazada no copiada: {0}
+Consistency before the update	Consistencia antes de actualizar
+composer.json and composer.lock are not consistent before the update (composer validate). Fix the project first: nothing was changed.	composer.json y composer.lock no son consistentes antes de actualizar (composer validate). Corrige primero el proyecto: no se cambio nada.
+composer validate: OK	composer validate: OK
+Security audit before the update	Auditoria de seguridad antes de actualizar
+{0} advisories ({1})	{0} avisos ({1})
+The audit before the update could not be read: {0}	No se pudo leer la auditoria previa a la actualizacion: {0}
+Available updates	Actualizaciones disponibles
+The list of available versions could not be read: {0}	No se pudo leer la lista de versiones disponibles: {0}
+composer outdated failed: the list of available versions is incomplete.	composer outdated fallo: la lista de versiones disponibles esta incompleta.
+{0} packages have newer versions; {1} of them within the level {2}	{0} paquetes tienen versiones mas nuevas; {1} de ellos dentro del nivel {2}
+Resolution	Resolucion
+Level None: the versions of composer.lock are used as they are.	Nivel None: se usan las versiones de composer.lock tal cual.
+Review finished: nothing was applied to the project.	Revision terminada: no se aplico nada al proyecto.
+The operator did not confirm the plan: nothing was applied.	El operador no confirmo el plan: no se aplico nada.
+No changes at this level: the current state is validated.	Sin cambios en este nivel: se valido el estado actual.
+Apply to the project	Aplicar al proyecto
+composer.json and composer.lock replaced with the validated ones	composer.json y composer.lock reemplazados por los validados
+Install in the project	Instalar en el proyecto
+The installation in the project failed: the dependency files of this run are restored.	Fallo la instalacion en el proyecto: se restauran los archivos de dependencias de esta ejecucion.
+composer install failed in the project.	composer install fallo en el proyecto.
+vendor matches composer.lock	vendor coincide con composer.lock
+Not requested: run composer install to use the new versions.	No solicitado: ejecuta composer install para usar las nuevas versiones.
+The dependency files of the project were restored from the backup of this run.	Los archivos de dependencias del proyecto se restauraron desde el respaldo de esta ejecucion.
+Workspace kept: {0}	Espacio de trabajo conservado: {0}
+Could not delete the workspace {0}	No se pudo borrar el espacio de trabajo {0}
+Record: {0}	Registro: {0}
+Raise constraints (Major)	Subir restricciones (Major)
+The available versions are unknown (composer outdated failed): a Major update cannot raise the constraints.	Se desconocen las versiones disponibles (composer outdated fallo): una actualizacion Major no puede subir las restricciones.
+The new constraints could not be written to composer.json (composer require --no-update).	No se pudieron escribir las nuevas restricciones en composer.json (composer require --no-update).
+Before	Antes
+After	Despues
+{0} declared constraints raised	{0} restricciones declaradas subidas
+No package with a numeric version: there is nothing to update at this level.	Ningun paquete con version numerica: no hay nada que actualizar en este nivel.
+The dependencies could not be resolved at the level {0} (conflict or unreachable repository). Nothing was changed.	No se pudieron resolver las dependencias con el nivel {0} (conflicto o repositorio inaccesible). No se cambio nada.
+{0} packages would change	{0} paquetes cambiarian
+No package changes.	Ningun paquete cambia.
+Level policy	Politica del nivel
+{0} changes are outside the level {1}: the update is discarded.	{0} cambios quedan fuera del nivel {1}: se descarta la actualizacion.
+every change is within {0} ({1})	todos los cambios estan dentro de {0} ({1})
+Install in the workspace	Instalar en el espacio de trabajo
+composer install failed with the new versions.	composer install fallo con las nuevas versiones.
+composer install: OK	composer install: OK
+Consistency of composer.json and composer.lock	Consistencia de composer.json y composer.lock
+composer.json and composer.lock are not consistent after the update (composer validate).	composer.json y composer.lock no son consistentes despues de actualizar (composer validate).
+What was installed does not match composer.lock: {0}	Lo instalado no coincide con composer.lock: {0}
+The PHP of this build does not meet the requirements of the new versions (composer check-platform-reqs).	El PHP de este build no cumple los requisitos de las nuevas versiones (composer check-platform-reqs).
+composer validate, installed = lock and platform requirements: OK	composer validate, instalado = lock y requisitos de plataforma: OK
+Security audit	Auditoria de seguridad
+The security audit could not be completed: {0}	No se pudo completar la auditoria de seguridad: {0}
+Severity	Severidad
+Advisory	Aviso
+Abandoned package: {0}	Paquete abandonado: {0}
+{0} advisories ({1}); fixed by this update: {2}; new: {3}; fails on: {4}	{0} avisos ({1}); corregidos por esta actualizacion: {2}; nuevos: {3}; falla desde: {4}
+{0} security advisories at or above "{1}" remain with these versions: {2}	Con estas versiones quedan {0} avisos de seguridad de severidad "{1}" o mayor: {2}
+No test command was given.	No se indico el comando de pruebas.
+Skipped by the operator: the update was NOT checked against the test suite.	Omitidas por el operador: la actualizacion NO se comprobo con la suite de pruebas.
+No test suite was found (Composer "test" script, Pest, PHPUnit or Codeception). Give the test command, or skip the tests on purpose.	No se encontro suite de pruebas (script "test" de Composer, Pest, PHPUnit o Codeception). Indica el comando de pruebas u omite las pruebas a proposito.
+The tests failed with the new versions ({0}): the update is discarded.	Las pruebas fallaron con las nuevas versiones ({0}): se descarta la actualizacion.
+{0}: passed	{0}: pasaron
+Docker was not found on the PATH (isolation in a container).	No se encontro Docker en el PATH (aislamiento en contenedor).
+composer.json uses a repository outside the project ("../"): it is not visible inside the container.	composer.json usa un repositorio fuera del proyecto ("../"): no es visible dentro del contenedor.
+PHP was not found (PhpPath in settings.json or php on the PATH).	No se encontro PHP (PhpPath en settings.json o php en el PATH).
+Composer was not found (ComposerPath in settings.json, composer on the PATH, or download it from the Dependencies section).	No se encontro Composer (ComposerPath en settings.json, composer en el PATH, o descargalo desde la seccion Dependencias).
+Time limit exceeded ({0}): the process was stopped.	Tiempo limite excedido ({0}): se detuvo el proceso.
+Exit code {0}. Last lines of the output:	Codigo de salida {0}. Ultimas lineas de la salida:
+The PHP release list could not be read ({0}): {1}	No se pudo leer la lista de versiones de PHP ({0}): {1}
+version unknown	version desconocida
+Folder: {0} (PHP {1}, {2})	Carpeta: {0} (PHP {1}, {2})
+PHP is updated from windows.php.net only on Windows: on this system use its package manager.	PHP se actualiza desde windows.php.net solo en Windows: en este sistema usa su gestor de paquetes.
+Target version	Version destino
+The version or the build of this PHP is unknown: it cannot be updated safely.	Se desconoce la version o la compilacion de este PHP: no se puede actualizar con seguridad.
+The new version is built with {0} (the current one with {1}): install the latest Microsoft Visual C++ Redistributable ({2}) before using it.	La nueva version esta compilada con {0} (la actual con {1}): instala el Microsoft Visual C++ Redistributable mas reciente ({2}) antes de usarla.
+The branch changes ({0} -> {1}): review php.ini and the extensions; the applications must support PHP {1}.	Cambia la rama ({0} -> {1}): revisa php.ini y las extensiones; las aplicaciones deben soportar PHP {1}.
+The folder name contains the old version ({0}): it is kept so the paths that use it keep working.	El nombre de la carpeta contiene la version anterior ({0}): se conserva para que las rutas que lo usan sigan funcionando.
+Write access	Permiso de escritura
+the folder and its parent can be changed	la carpeta y su carpeta padre se pueden modificar
+Download	Descarga
+already downloaded, SHA-256 verified: {0}	ya descargado, SHA-256 verificado: {0}
+Not in releases, trying the archive: {0}	No esta en releases, se intenta en el archivo: {0}
+{0}, SHA-256 verified	{0}, SHA-256 verificado
+Extract	Extraer
+The package does not contain {0}.	El paquete no contiene {0}.
+Carry the configuration	Conservar la configuracion
+Third-party extension not carried (built for PHP {0}): {1}. Install its build for PHP {2}.	Extension de terceros no copiada (compilada para PHP {0}): {1}. Instala su compilacion para PHP {2}.
+{0} files carried (php.ini and others the package does not bring)	{0} archivos conservados (php.ini y otros que el paquete no trae)
+Replace	Reemplazar
+The new version could not be put in place ({0}): the previous one stays.	No se pudo colocar la nueva version ({0}): se queda la anterior.
+new files in place; the previous ones are kept until the check passes	archivos nuevos en su lugar; los anteriores se conservan hasta que pase la verificacion
+Verify	Verificar
+The new PHP did not start or reports another version ({0}): the previous version was put back.	El nuevo PHP no arranco o reporta otra version ({0}): se restauro la version anterior.
+PHP {0} starts with warnings (see verify.txt): review php.ini and the extensions.	PHP {0} arranca con advertencias (ver verify.txt): revisa php.ini y las extensiones.
+php reports {0}	php reporta {0}
+Remove the previous version	Eliminar la version anterior
+The previous version remains in {0} ({1} files in use): delete it when nothing uses it.	La version anterior queda en {0} ({1} archivos en uso): borrala cuando nada la use.
+deleted; the backup is {0}	eliminada; el respaldo es {0}
+deleted for good, no backup (operator's decision)	eliminada definitivamente, sin respaldo (decision del operador)
+Already the newest version for this level.	Ya es la version mas reciente para este nivel.
+The previous version was put back.	Se restauro la version anterior.
+The folder does not exist: {0}	La carpeta no existe: {0}
+Delete	Eliminar
+{0} files could not be deleted nor scheduled for deletion (run PHPatcher as administrator): {1}	{0} archivos no se pudieron eliminar ni programar para eliminacion (ejecuta PHPatcher como administrador): {1}
+folder deleted	carpeta eliminada
+deleted; {0} files in use will be deleted at the next restart	eliminada; {0} archivos en uso se eliminaran al siguiente reinicio
+PATH still contains {0}: remove it from the environment variables.	El PATH aun contiene {0}: quitalo de las variables de entorno.
+IIS still has a FastCGI application that uses {0}: remove it in IIS Manager.	IIS aun tiene una aplicacion FastCGI que usa {0}: quitala en el Administrador de IIS.
+Processes using it	Procesos que la usan
+In use by: {0}. Stop them (Apache, IIS, PHP-FPM...) or allow PHPatcher to stop them.	En uso por: {0}. Detenlos (Apache, IIS, PHP-FPM...) o permite que PHPatcher los detenga.
+stopped: {0}	detenidos: {0}
+no backup, by the operator's decision (security)	sin respaldo, por decision del operador (seguridad)
+Backup	Respaldo
+No backup, by the operator's decision (security): the current version is deleted for good.	Sin respaldo, por decision del operador (seguridad): la version actual se elimina definitivamente.
+The backup is incomplete ({0} of {1} files): nothing was changed.	El respaldo esta incompleto ({0} de {1} archivos): no se cambio nada.
+{0} ({1} files)	{0} ({1} archivos)
+Result: {0}	Resultado: {0}
+No write access to {0}: run PHPatcher as administrator.	Sin permiso de escritura en {0}: ejecuta PHPatcher como administrador.
+Some files are in use: {0}	Algunos archivos estan en uso: {0}
+{0} files in use will be deleted at the next restart.	{0} archivos en uso se eliminaran al siguiente reinicio.
+needs {0}	requiere {0}
+failed at: {0}	fallo en: {0}
+review only	solo revision
+Changes: {0} (patch {1}, minor {2}, major {3}, other {4})	Cambios: {0} (patch {1}, minor {2}, major {3}, otros {4})
+Dependency files: discarded, the project was not modified.	Archivos de dependencias: descartados, el proyecto no se modifico.
+Dependency files: restored from the backup of this run.	Archivos de dependencias: restaurados desde el respaldo de esta ejecucion.
+Dependency files: composer.json and composer.lock updated in the project.	Archivos de dependencias: composer.json y composer.lock actualizados en el proyecto.
+Error: {0}	Error: {0}
+{0} update of PHP dependencies	Actualizacion {0} de dependencias PHP
+Started	Inicio
+Duration	Duracion
+Run	Ejecucion
+Failed at	Fallo en
+Constraints raised (Major)	Restricciones subidas (Major)
+Changes ({0})	Cambios ({0})
+Policy violations	Violaciones de la politica
+Validation	Validacion
+Step	Paso
+Time	Tiempo
+Detail	Detalle
+Security advisories	Avisos de seguridad
+Before: {0}. After: {1}.	Antes: {0}. Despues: {1}.
+Warnings	Advertencias
+Generated by {0} {1}.	Generado por {0} {1}.
+PHP dependency update record	Registro de actualizacion de dependencias PHP
+Isolation	Aislamiento
+Audit fails on	La auditoria falla desde
+Dependency files	Archivos de dependencias
+updated in the project	actualizados en el proyecto
+not modified	sin modificar
+restored from the backup of this run	restaurados desde el respaldo de esta ejecucion
+Commit	Commit
+Pull request	Pull request
+Newest versions available (any level)	Versiones mas recientes disponibles (cualquier nivel)
+Kept frozen (branch versions)	Congelados (versiones de rama)
+PHP removal record	Registro de eliminacion de PHP
+PHP update record	Registro de actualizacion de PHP
+Action	Accion
+New version	Nueva version
+(not made)	(no se hizo)
+none, by the operator's decision	ninguno, por decision del operador
+Stopped processes	Procesos detenidos
+Deleted at the next restart	Se eliminan al siguiente reinicio
+Steps	Pasos
+SUCCEEDED	CORRECTO
+UP TO DATE	AL DIA
+REVIEW ONLY	SOLO REVISION
+FAILED	FALLO
+CANCELLED	CANCELADO
+REFUSED	RECHAZADO
+WARNING	ADVERTENCIA
+SKIPPED	OMITIDO
+unchanged	sin cambio
+patch	patch
+minor	minor
+MAJOR	MAJOR
+DOWNGRADE	BAJA DE VERSION
+branch	rama
+added	agregado
+removed	eliminado
+supported	con soporte
+security fixes only	solo correcciones de seguridad
+END OF LIFE	FIN DE VIDA
+unknown	desconocido
+low	baja
+medium	media
+high	alta
+critical	critica
+The level {0} does not allow any change.	El nivel {0} no permite ningun cambio.
+The level {0} forbids changing the second number.	El nivel {0} prohibe cambiar el segundo numero.
+The level {0} forbids changing the first number.	El nivel {0} prohibe cambiar el primer numero.
+The level {0} does not allow downgrades.	El nivel {0} no permite bajar de version.
+The level {0} keeps branch versions (dev-*) frozen.	El nivel {0} mantiene congeladas las versiones de rama (dev-*).
+The level {0} does not allow this change.	El nivel {0} no permite este cambio.
+Scheduled (unattended) runs are limited to the Patch level: {0} requires someone to start it on purpose.	Las ejecuciones programadas (desatendidas) se limitan al nivel Patch: {0} requiere que alguien la inicie a proposito.
+Level None: nothing is changed.	Nivel None: no se cambia nada.
+windows.php.net does not publish the branch {0} any more: use Minor to move to a supported branch.	windows.php.net ya no publica la rama {0}: usa Minor para pasar a una rama con soporte.
+No release for this build ({1}).	No hay version para esta compilacion ({1}).
+Installed with Scoop: "scoop update php" may put its own version back. Prefer updating it with Scoop.	Instalado con Scoop: "scoop update php" puede volver a poner su propia version. Mejor actualizalo con Scoop.
+Installed with Chocolatey: "choco upgrade php" may put its own version back. Prefer updating it with Chocolatey.	Instalado con Chocolatey: "choco upgrade php" puede volver a poner su propia version. Mejor actualizalo con Chocolatey.
+Managed by Laravel Herd: Herd may replace the files. Prefer updating it from Herd.	Administrado por Laravel Herd: Herd puede reemplazar los archivos. Mejor actualizalo desde Herd.
+The stack selects PHP by folder name: after the update the folder keeps its old name.	El paquete selecciona PHP por nombre de carpeta: despues de actualizar, la carpeta conserva su nombre anterior.
+XAMPP: stop Apache before updating; the Apache module (php*apache2_4.dll) is replaced too.	XAMPP: deten Apache antes de actualizar; tambien se reemplaza el modulo de Apache (php*apache2_4.dll).
+System PHP: update it with the operating system package manager.	PHP del sistema: actualizalo con el gestor de paquetes del sistema operativo.
+Could not create {0}: {1}	No se pudo crear {0}: {1}
+{0} is not valid JSON ({1}). Default values are used: fix it or delete it so it is created again.	{0} no es un JSON valido ({1}). Se usan los valores por defecto: corrigelo o borralo para que se vuelva a crear.
+Language "{0}" not recognized (en / es): "en" is used.	Idioma "{0}" no reconocido (en / es): se usa "en".
+DefaultLevel = "{0}": only "none" or "patch" are allowed as the default (safe by default). "patch" is used.	DefaultLevel = "{0}": solo se permiten "none" o "patch" por defecto (seguro por defecto). Se usa "patch".
+AuditFailOn = "{0}" not recognized (critical / high / medium / low / none): "high" is used.	AuditFailOn = "{0}" no reconocido (critical / high / medium / low / none): se usa "high".
+ExcludedFolders: "{0}" must be a folder name of the project root and is ignored.	ExcludedFolders: "{0}" debe ser un nombre de carpeta de la raiz del proyecto y se ignora.
+{0} = {1} must be a number of minutes from {2} to {3}: {4} is used.	{0} = {1} debe ser un numero de minutos de {2} a {3}: se usa {4}.
+{0} must be true or false: {1} is used.	{0} debe ser true o false: se usa {1}.
+{0} = "{1}" must be an https:// address: the default is used.	{0} = "{1}" debe ser una direccion https://: se usa la predeterminada.

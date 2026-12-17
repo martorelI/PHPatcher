@@ -1,0 +1,80 @@
+# PHPatcher: controlled update of the Composer dependencies of this repository.
+# Copy this file to .github/workflows/ of the PHP project.
+#
+# - Manual run (Actions > PHP dependencies > Run workflow): choose the level (patch by default) and whether to only
+#   review. The update is validated (consistency, security audit, tests) and proposed as a pull request.
+# - Weekly scheduled run: always patch. PHPatcher itself refuses minor and major when the trigger is a schedule.
+# - The record of every run (log, plan, report) is uploaded as an artifact and the report goes to the job summary.
+name: PHP dependencies
+
+on:
+  workflow_dispatch:
+    inputs:
+      level:
+        description: Update level (patch = 0.0.X, minor = 0.X.0, major = X.0.0)
+        type: choice
+        options: [patch, none, minor, major]
+        default: patch
+      dry_run:
+        description: Review only (apply nothing)
+        type: boolean
+        default: false
+  schedule:
+    - cron: "23 6 * * 1"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: phpatcher-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      PHPATCHER_VERSION: "0.1.0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # The PHP of the project (same version as production) and Composer 2.
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          tools: composer:v2
+          coverage: none
+
+      - name: Get phpatcher-cli
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "v${PHPATCHER_VERSION}" --repo martorelI/PHPatcher \
+            --pattern "phpatcher-cli-${PHPATCHER_VERSION}-linux-x64.tar.gz" --dir "$RUNNER_TEMP"
+          tar -xzf "$RUNNER_TEMP/phpatcher-cli-${PHPATCHER_VERSION}-linux-x64.tar.gz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/phpatcher-cli" --version
+
+      - name: Git identity for the commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Update the dependencies
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LEVEL: ${{ github.event_name == 'schedule' && 'patch' || inputs.level }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: |
+          "$RUNNER_TEMP/phpatcher-cli" deps --project "$GITHUB_WORKSPACE" --level "$LEVEL" $DRY_RUN --yes \
+            --no-install --commit branch --push --pr --data "$RUNNER_TEMP/phpatcher"
+
+      - name: Upload the record
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phpatcher-record-${{ github.run_id }}
+          path: ${{ runner.temp }}/phpatcher/Runs/
+          if-no-files-found: ignore

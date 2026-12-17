@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Pure logic, no processes and no network: versions and levels, Composer files and their reports, the
+       policy of each level, PHP installations and releases, settings, texts and the run records. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>PHPatcher.Core</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="PHPatcher.Tests" />
+    <InternalsVisibleTo Include="PHPatcher.Operations" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- English -> Spanish table: one entry per line, English TAB Spanish (\n and \r escaped). -->
+    <EmbeddedResource Include="Localization\es.tsv" LogicalName="PHPatcher.Core.Localization.es.tsv" WithCulture="false" />
+    <EmbeddedResource Include="..\..\assets\logo.png" LogicalName="PHPatcher.Core.logo.png" />
+  </ItemGroup>
+
+</Project>

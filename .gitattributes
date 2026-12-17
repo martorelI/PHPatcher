@@ -1,0 +1,2 @@
+# The tests read these files byte for byte: keep them exactly as committed (no CRLF conversion on Windows).
+tests/PHPatcher.Tests/Fixtures/** -text

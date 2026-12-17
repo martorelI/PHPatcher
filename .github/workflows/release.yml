@@ -1,0 +1,43 @@
+# On a tag v<version>: tests, then the single-file builds attached to a GitHub release.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          tools: composer:v2
+          coverage: none
+      - run: dotnet test PHPatcher.slnx -c Release
+      - name: Publish
+        run: |
+          set -e
+          v="${GITHUB_REF_NAME#v}"
+          grep -q "<VersionPrefix>$v</VersionPrefix>" Directory.Build.props || { echo "The tag does not match VersionPrefix"; exit 1; }
+          dotnet publish src/PHPatcher.App -c Release -o out/app
+          dotnet publish src/PHPatcher.Cli -c Release -r win-x64 -o out/cli-win
+          dotnet publish src/PHPatcher.Cli -c Release -r linux-x64 -o out/cli-linux
+          mkdir dist
+          cp LICENSE README.md CHANGELOG.md out/app/
+          (cd out/app && zip -q "../../dist/PHPatcher-$v-win-x64.zip" PHPatcher.exe LICENSE README.md CHANGELOG.md)
+          (cd out/cli-win && zip -q "../../dist/phpatcher-cli-$v-win-x64.zip" phpatcher-cli.exe)
+          tar -czf "dist/phpatcher-cli-$v-linux-x64.tar.gz" -C out/cli-linux phpatcher-cli
+          (cd dist && sha256sum * > SHA256SUMS.txt)
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --title "PHPatcher ${GITHUB_REF_NAME#v}" --notes "See CHANGELOG.md."

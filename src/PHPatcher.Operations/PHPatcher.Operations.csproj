@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- What touches the machine: processes (php, composer, git, gh, docker) with time limits, the isolated
+       workspace, downloads with SHA-256, the scan of PHP installations and their update or removal. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>PHPatcher.Operations</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="PHPatcher.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PHPatcher.Core\PHPatcher.Core.csproj" />
+  </ItemGroup>
+
+</Project>

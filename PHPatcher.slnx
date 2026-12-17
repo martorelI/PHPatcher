@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PHPatcher.App/PHPatcher.App.csproj" />
+    <Project Path="src/PHPatcher.Cli/PHPatcher.Cli.csproj" />
+    <Project Path="src/PHPatcher.Core/PHPatcher.Core.csproj" />
+    <Project Path="src/PHPatcher.Operations/PHPatcher.Operations.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PHPatcher.Tests/PHPatcher.Tests.csproj" />
+  </Folder>
+</Solution>

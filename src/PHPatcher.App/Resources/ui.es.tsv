@@ -1,0 +1,215 @@
+Date	Fecha
+Type	Tipo
+Project / folder	Proyecto / carpeta
+Changes	Cambios
+History	Historial
+Every run with its record: what changed, at which level, and who started it.	Cada ejecución con su registro: qué cambió, con qué nivel y quién la inició.
+Open the folder	Abrir la carpeta
+Open the record	Abrir el registro
+Refresh	Actualizar lista
+PHP removal	Eliminación de PHP
+PHP update	Actualización de PHP
+Dependencies	Dependencias
+Settings	Configuración
+Language, settings file and data folders.	Idioma, archivo de configuración y carpetas de datos.
+Language	Idioma
+Language of the window, the logs and the records. PHPatcher restarts to apply it.	Idioma de la ventana, las bitácoras y los registros. PHPatcher se reinicia para aplicarlo.
+Settings file	Archivo de configuración
+Everything else is set in settings.json, next to the program. Changes apply the next time PHPatcher starts. Scheduled and pipeline runs read the same file.	Todo lo demás se configura en settings.json, junto al programa. Los cambios se aplican la próxima vez que inicie PHPatcher. Las ejecuciones programadas y de pipeline leen el mismo archivo.
+Open settings.json	Abrir settings.json
+Restart PHPatcher	Reiniciar PHPatcher
+Values in use	Valores en uso
+Default level (scheduled runs)	Nivel por defecto (ejecuciones programadas)
+automatic (PATH)	automático (PATH)
+automatic (PATH or Tools)	automático (PATH o Tools)
+Audit fails from severity	La auditoría falla desde la severidad
+Resolution time limit	Tiempo límite de resolución
+{0} min	{0} min
+Test time limit	Tiempo límite de pruebas
+Empty Composer cache	Caché de Composer vacía
+no	no
+Docker image	Imagen de Docker
+Folders not copied to the workspace	Carpetas que no se copian al espacio de trabajo
+Extra folders where PHP is searched	Carpetas adicionales donde se busca PHP
+PHP releases	Versiones de PHP
+composer.phar download	Descarga de composer.phar
+Keep the workspace	Conservar el espacio de trabajo
+Data folders	Carpetas de datos
+Records, backups and downloads. Set DataFolder in settings.json to keep them elsewhere.	Registros, respaldos y descargas. Configura DataFolder en settings.json para guardarlos en otro lugar.
+Dependency runs	Ejecuciones de dependencias
+PHP updates	Actualizaciones de PHP
+PHP backups	Respaldos de PHP
+Downloads	Descargas
+Workspaces	Espacios de trabajo
+Tools (composer.phar)	Herramientas (composer.phar)
+Notes	Notas
+Back up the current PHP (zip in PhpBackups) before replacing it - recommended	Respaldar el PHP actual (zip en PhpBackups) antes de reemplazarlo - recomendado
+Do not keep a copy: delete the current version for good (security)	No conservar copia: eliminar la versión actual definitivamente (seguridad)
+Stop the processes that use the folder (php-cgi, Apache...) if needed	Detener los procesos que usan la carpeta (php-cgi, Apache...) si hace falta
+PHP installations	Instalaciones de PHP
+Every PHP of this machine: check, update or remove the ones you choose.	Todos los PHP de este equipo: revisa, actualiza o elimina los que elijas.
+Installations found	Instalaciones encontradas
+PATH, C:\php*, Program Files, XAMPP, WampServer, Laragon, MAMP, Scoop, Chocolatey, Laravel Herd, IIS (FastCGI), IIS Express and the registry. Check the ones to update or remove.	PATH, C:\php*, Program Files, XAMPP, WampServer, Laragon, MAMP, Scoop, Chocolatey, Laravel Herd, IIS (FastCGI), IIS Express y el registro. Marca los que quieras actualizar o eliminar.
+Scan again	Buscar de nuevo
+Add a folder...	Agregar carpeta...
+Check for updates	Buscar actualizaciones
+Update level	Nivel de actualización
+The same scale as the dependencies: Patch stays in the branch (8.3.x), Minor stays in the major (8.x), Major takes the newest branch.	La misma escala que las dependencias: Patch se queda en la rama (8.3.x), Minor se queda en la versión mayor (8.x), Major toma la rama más nueva.
+Newest release of the same branch (8.3.4 -> 8.3.x). Same extensions and php.ini.	Versión más reciente de la misma rama (8.3.4 -> 8.3.x). Mismas extensiones y php.ini.
+Newest branch of the same major (8.1 -> 8.x). Review php.ini and third-party extensions.	Rama más nueva de la misma versión mayor (8.1 -> 8.x). Revisa php.ini y las extensiones de terceros.
+Newest branch available. Applications must support it.	La rama más nueva disponible. Las aplicaciones deben soportarla.
+Previous version	Versión anterior
+The official zip of windows.php.net is used (SHA-256 checked); php.ini and the files the package does not bring are kept. If the new PHP does not start, the previous one is put back.	Se usa el zip oficial de windows.php.net (SHA-256 verificado); se conservan php.ini y los archivos que el paquete no trae. Si el nuevo PHP no arranca, se restaura el anterior.
+Without a backup the old binaries are deleted as soon as the new version is verified; files in use are deleted at the next restart. Use it when a vulnerable version must disappear from the server.	Sin respaldo, los binarios anteriores se eliminan en cuanto se verifica la nueva versión; los archivos en uso se eliminan al siguiente reinicio. Úsalo cuando una versión vulnerable deba desaparecer del servidor.
+PHPatcher is not running as administrator: folders under Program Files or used by IIS cannot be changed.	PHPatcher no se está ejecutando como administrador: no se pueden cambiar carpetas en Program Files ni las que usa IIS.
+Restart as administrator	Reiniciar como administrador
+Installations	Instalaciones
+Log	Bitácora
+Remove checked	Eliminar marcados
+Update checked	Actualizar marcados
+Looking for PHP installations...	Buscando instalaciones de PHP...
+{0} PHP installations found.	{0} instalaciones de PHP encontradas.
+Folder that contains php.exe	Carpeta que contiene php.exe
+There is no php.exe in that folder.	No hay php.exe en esa carpeta.
+used by IIS	usado por IIS
+Reading the PHP releases of windows.php.net...	Leyendo las versiones de PHP de windows.php.net...
+Target ({0})	Destino ({0})
+Update {0} PHP installations at the level {1}:	Actualizar {0} instalaciones de PHP con el nivel {1}:
+A zip backup of each folder is kept in PhpBackups.	Se guarda un respaldo zip de cada carpeta en PhpBackups.
+NO backup is kept: the current versions are deleted for good.	NO se guarda respaldo: las versiones actuales se eliminan definitivamente.
+Stop the web server (Apache, IIS application pool, PHP-FPM) that uses them first, or allow PHPatcher to stop the processes.	Detén primero el servidor web que los usa (Apache, grupo de aplicaciones de IIS, PHP-FPM), o permite que PHPatcher detenga los procesos.
+Update PHP	Actualizar PHP
+Remove {0} PHP installations:	Eliminar {0} instalaciones de PHP:
+A zip backup is made first.	Primero se hace un respaldo zip.
+NO backup is made.	NO se hace respaldo.
+The folder is deleted; files in use are deleted at the next restart. Web servers and scripts that use this PHP will stop working.	Se elimina la carpeta; los archivos en uso se eliminan al siguiente reinicio. Los servidores web y scripts que usan este PHP dejarán de funcionar.
+Remove PHP	Eliminar PHP
+Remove	Eliminar
+Working on the PHP installations...	Trabajando en las instalaciones de PHP...
+About	Acerca de
+Version, license and notices.	Versión, licencia y avisos.
+Controlled updates of PHP dependencies (Composer) and of the PHP installations of the machine.	Actualizaciones controladas de las dependencias PHP (Composer) y de las instalaciones de PHP del equipo.
+By {0}	Por {0}
+How the levels work	Cómo funcionan los niveles
+None: only checks; nothing changes.	None: solo verifica; no cambia nada.
+Patch (0.0.X): only bug fixes; the first two numbers never change. The only level allowed for scheduled runs.	Patch (0.0.X): solo correcciones; los dos primeros números nunca cambian. El único nivel permitido en ejecuciones programadas.
+Minor (0.X.0): new features of the same major; the first number never changes.	Minor (0.X.0): funciones nuevas de la misma versión mayor; el primer número nunca cambia.
+Major (X.0.0): may break compatibility; composer.json constraints are raised before resolving.	Major (X.0.0): puede romper compatibilidad; las restricciones de composer.json se suben antes de resolver.
+Every update is made in an isolated copy, validated (consistency, security audit, tests) and only then applied. If anything fails, the project is left as it was.	Cada actualización se hace en una copia aislada, se valida (consistencia, auditoría de seguridad, pruebas) y solo entonces se aplica. Si algo falla, el proyecto queda como estaba.
+License	Licencia
+PHPatcher is free software under the GNU General Public License version 3 (GPL-3.0-only). It comes with NO WARRANTY: review the plan and keep backups before updating production systems.	PHPatcher es software libre bajo la Licencia Pública General de GNU versión 3 (GPL-3.0-only). Se distribuye SIN GARANTÍA: revisa el plan y conserva respaldos antes de actualizar sistemas en producción.
+Notices	Avisos
+PHPatcher is an independent project. It is not affiliated with, endorsed or sponsored by The PHP Group, the Composer project, Microsoft or GitHub.	PHPatcher es un proyecto independiente. No está afiliado, avalado ni patrocinado por The PHP Group, el proyecto Composer, Microsoft ni GitHub.
+PHP is a trademark of The PHP Group. Windows and IIS are trademarks of Microsoft Corporation. GitHub is a trademark of GitHub, Inc. Other names belong to their owners.	PHP es una marca de The PHP Group. Windows e IIS son marcas de Microsoft Corporation. GitHub es una marca de GitHub, Inc. Los demás nombres pertenecen a sus dueños.
+PHP builds are downloaded from windows.php.net and composer.phar from getcomposer.org, with their published SHA-256 checksums; they are not redistributed with PHPatcher.	Los binarios de PHP se descargan de windows.php.net y composer.phar de getcomposer.org, con sus sumas SHA-256 publicadas; no se redistribuyen con PHPatcher.
+Isolated copy of the project on this machine	Copia aislada del proyecto en este equipo
+Container (Docker)	Contenedor (Docker)
+Install the new versions in the project (composer install)	Instalar las nuevas versiones en el proyecto (composer install)
+Push	Push
+Open a pull request (GitHub CLI)	Abrir un pull request (GitHub CLI)
+Run a review or an update to see the plan.	Ejecuta una revisión o una actualización para ver el plan.
+Controlled update of the Composer dependencies of a PHP project, by level.	Actualización controlada de las dependencias Composer de un proyecto PHP, por nivel.
+Folder with composer.json and composer.lock. The project is only changed at the end, if every validation passes.	Carpeta con composer.json y composer.lock. El proyecto solo se modifica al final, si pasan todas las validaciones.
+Choose how far the versions may move. Patch is the safe default.	Elige hasta dónde pueden moverse las versiones. Patch es el valor seguro por defecto.
+Validation after the update	Validación después de actualizar
+composer validate, installed = lock and platform requirements always run; then the security audit and the tests.	Siempre se ejecutan composer validate, instalado = lock y requisitos de plataforma; después la auditoría de seguridad y las pruebas.
+Detect (Composer "test" script, Pest, PHPUnit, Codeception)	Detectar (script "test" de Composer, Pest, PHPUnit, Codeception)
+This command	Este comando
+Skip the tests (not recommended)	Omitir las pruebas (no recomendado)
+Test command	Comando de pruebas
+Security audit fails on	La auditoría de seguridad falla con
+Critical	Crítica
+High or critical (recommended)	Alta o crítica (recomendado)
+Medium or above	Media o superior
+Any advisory	Cualquier aviso
+Never (report only)	Nunca (solo reportar)
+Isolation and time limits	Aislamiento y tiempos límite
+Composer and the tests never run in the project itself: a clean copy is used and deleted at the end.	Composer y las pruebas nunca se ejecutan en el proyecto mismo: se usa una copia limpia que se borra al final.
+Where	Dónde
+Composer cache	Caché de Composer
+New empty cache for this run (everything is downloaded again)	Caché nueva y vacía para esta ejecución (todo se descarga de nuevo)
+Composer time limit (min)	Tiempo límite de Composer (min)
+Tests time limit (min)	Tiempo límite de pruebas (min)
+After a successful update	Después de una actualización exitosa
+A record (HTML, Markdown and JSON) is always kept in Runs; Git is optional.	Siempre se guarda un registro (HTML, Markdown y JSON) en Runs; Git es opcional.
+No commit	Sin commit
+Commit on the current branch	Commit en la rama actual
+Commit on a new branch	Commit en una rama nueva
+Tools	Herramientas
+Download composer.phar (verified)	Descargar composer.phar (verificado)
+The newest version of each package, whatever the level, and the level it would need.	La versión más reciente de cada paquete, sin importar el nivel, y el nivel que requeriría.
+Setup	Preparación
+Plan	Plan
+Available versions	Versiones disponibles
+Review (dry run)	Revisar (simulación)
+Update	Actualizar
+Build with the frozen versions of composer.lock. Nothing is updated.	Build con las versiones fijadas de composer.lock. No se actualiza nada.
+Bug and security fixes. The first and second numbers never change.	Correcciones de errores y de seguridad. El primer y segundo número nunca cambian.
+New features, compatible. The first number never changes.	Funciones nuevas, compatibles. El primer número nunca cambia.
+Crosses major versions: may break compatibility. Raises the constraints of composer.json.	Cruza versiones mayores: puede romper compatibilidad. Sube las restricciones de composer.json.
+None: composer install from the lock, then the validations (consistency, audit, tests).	None: composer install desde el lock y luego las validaciones (consistencia, auditoría, pruebas).
+Patch: every package is limited to >=current,<X.(Y+1).0; packages on a branch (dev-*) stay frozen.	Patch: cada paquete se limita a >=actual,<X.(Y+1).0; los paquetes en una rama (dev-*) quedan congelados.
+Minor: every package is limited to >=current,<(X+1).0.0, also below 1.0; branches stay frozen.	Minor: cada paquete se limita a >=actual,<(X+1).0.0, también por debajo de 1.0; las ramas quedan congeladas.
+Major: the constraints of the direct dependencies are raised to the newest version (^X.Y) before resolving. You will be asked to confirm.	Major: las restricciones de las dependencias directas se suben a la versión más nueva (^X.Y) antes de resolver. Se te pedirá confirmar.
+Build and validate	Build y validación
+Choose the project folder.	Elige la carpeta del proyecto.
+{0} direct dependencies	{0} dependencias directas
+tests: composer test	pruebas: composer test
+tests: PHPUnit	pruebas: PHPUnit
+tests: none found yet	pruebas: ninguna encontrada todavía
+composer.json is not valid JSON	composer.json no es un JSON válido
+PHP: {0}	PHP: {0}
+not found (PhpPath in settings.json or php on the PATH)	no encontrado (PhpPath en settings.json o php en el PATH)
+Composer: {0}	Composer: {0}
+not found	no encontrado
+Downloading composer.phar...	Descargando composer.phar...
+Write the test command, or choose to detect it.	Escribe el comando de pruebas, o elige detectarlo.
+The update will be applied WITHOUT running the test suite. A change that breaks the application would not be detected.\r\n\r\nThe record will say that the tests were skipped by the operator.	La actualización se aplicará SIN ejecutar la suite de pruebas. Un cambio que rompa la aplicación no se detectaría.\r\n\r\nEl registro indicará que el operador omitió las pruebas.
+Skip the tests	Omitir las pruebas
+A Major update crosses major versions and may include breaking changes. The declared constraints of composer.json are raised before resolving.\r\n\r\nEverything is validated in an isolated copy first, and the project is not changed if the validation fails, but review the plan and the changelogs of each package.	Una actualización Major cruza versiones mayores y puede incluir cambios incompatibles. Las restricciones declaradas en composer.json se suben antes de resolver.\r\n\r\nTodo se valida primero en una copia aislada y el proyecto no se modifica si la validación falla, pero revisa el plan y los changelogs de cada paquete.
+Major update	Actualización Major
+Reviewing the available updates...	Revisando las actualizaciones disponibles...
+Updating and validating...	Actualizando y validando...
+{0} changes	{0} cambios
+Constraints raised in composer.json:	Restricciones subidas en composer.json:
+Plan ({0})	Plan ({0})
+Available versions ({0})	Versiones disponibles ({0})
+Continue	Continuar
+Cancel	Cancelar
+Confirm the update	Confirmar la actualización
+{0} update: {1} packages would change	Actualización {0}: {1} paquetes cambiarían
+Next: install, consistency, security audit and tests in the isolated copy; only then the project is changed.	Sigue: instalación, consistencia, auditoría de seguridad y pruebas en la copia aislada; solo entonces se modifica el proyecto.
+Validate and apply	Validar y aplicar
+No record has been generated yet.	Todavía no se ha generado ningún registro.
+Stop	Detener
+Version {0}	Versión {0}
+Ready.	Listo.
+An operation is running. Close anyway? It will be stopped and its changes discarded.	Hay una operación en curso. ¿Cerrar de todos modos? Se detendrá y se descartarán sus cambios.
+Browse...	Examinar...
+Choose the folder	Elige la carpeta
+All files (*.*)|*.*	Todos los archivos (*.*)|*.*
+Build	Compilación
+Change	Cambio
+Current	Actual
+Folder	Carpeta
+Found by	Encontrado por
+In this level	En este nivel
+Installed by	Instalado por
+Kept frozen (branch versions, no numbers to judge): {0}	Se mantienen congelados (versiones de rama, sin números que evaluar): {0}
+Latest	Más reciente
+Level	Nivel
+Operation stopped by the operator.	Operación detenida por el operador.
+Package	Paquete
+Project	Proyecto
+Result	Resultado
+Scope	Alcance
+Support	Soporte
+Target	Destino
+Tests	Pruebas
+Triggered by	Iniciado por
+Version	Versión
+composer.phar downloaded and verified: {0}	composer.phar descargado y verificado: {0}
+direct	directa
+none	ninguno
+transitive	transitiva
+yes	sí

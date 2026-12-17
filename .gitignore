@@ -1,0 +1,26 @@
+# ---- Data the app creates next to PHPatcher.exe: NEVER commit it ----
+# (anchored to the root so they don't hide code folders with the same name)
+/Settings/
+/Runs/
+/PhpUpdates/
+/PhpBackups/
+/Downloads/
+/Workspaces/
+/Tools/
+settings.json
+*.log
+*.phpatcher-*/
+
+# ---- Build output ----
+*.exe
+bin/
+obj/
+publish/
+*.user
+.vs/
+*.suo
+TestResults/
+
+# ---- Misc ----
+.DS_Store
+Thumbs.db

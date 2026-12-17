@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The same updates for pipelines and scheduled tasks (no window): "phpatcher-cli deps" with the project and the level. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>PHPatcher.Cli</RootNamespace>
+    <AssemblyName>phpatcher-cli</AssemblyName>
+    <ApplicationIcon>..\..\assets\PHPatcher.ico</ApplicationIcon>
+    <Description>Controlled updates of PHP dependencies (Composer) and of PHP on Windows, for pipelines</Description>
+    <Company>Jose Martorell</Company>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <!-- dotnet publish src/PHPatcher.Cli -c Release -r win-x64 (or linux-x64) -o publish  =>  one self-contained file -->
+  <PropertyGroup Condition="'$(_IsPublishing)' == 'true'">
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="PHPatcher.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PHPatcher.Core\PHPatcher.Core.csproj" />
+    <ProjectReference Include="..\PHPatcher.Operations\PHPatcher.Operations.csproj" />
+  </ItemGroup>
+
+</Project>

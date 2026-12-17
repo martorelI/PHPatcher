@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The window. No logic here: it calls Core and Operations. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- Lets the project build on Linux/macOS (CI, cloud sessions); it only runs on Windows. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RootNamespace>PHPatcher.App</RootNamespace>
+    <AssemblyName>PHPatcher</AssemblyName>
+    <ApplicationIcon>..\..\assets\PHPatcher.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <Description>Controlled updates of PHP dependencies (Composer) and of PHP on Windows</Description>
+    <Company>Jose Martorell</Company>
+  </PropertyGroup>
+
+  <!-- One PHPatcher.exe (compressed) that runs without installing .NET:
+       dotnet publish src/PHPatcher.App -c Release -o publish -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\assets\logo.png" LogicalName="PHPatcher.App.logo.png" />
+    <!-- WithCulture="false": without it MSBuild reads ".es." as the Spanish culture and moves the file to a
+         satellite assembly instead of embedding it in PHPatcher.exe. -->
+    <EmbeddedResource Include="Resources\ui.es.tsv" LogicalName="PHPatcher.App.ui.es.tsv" WithCulture="false" />
+    <InternalsVisibleTo Include="PHPatcher.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PHPatcher.Core\PHPatcher.Core.csproj" />
+    <ProjectReference Include="..\PHPatcher.Operations\PHPatcher.Operations.csproj" />
+  </ItemGroup>
+
+</Project>

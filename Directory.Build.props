@@ -1,0 +1,21 @@
+<Project>
+  <!-- Common settings for every .NET project of PHPatcher. -->
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <Deterministic>true</Deterministic>
+    <Authors>Jose Martorell</Authors>
+    <Product>PHPatcher</Product>
+    <Copyright>Copyright (C) 2026 Jose Martorell. GPL-3.0.</Copyright>
+    <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
+    <VersionPrefix>0.1.0</VersionPrefix>
+  </PropertyGroup>
+  <!-- Release: the symbols go inside each assembly, so a published single file has no loose .pdb and the
+       crash log (phpatcher-error.log) still has file and line numbers. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+</Project>
