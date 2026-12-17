@@ -109,6 +109,7 @@ public sealed class PhpUpdater(DataPaths paths, OperationLog log, IDownloader do
         var oldDir = folder + ".phpatcher-old";
         var swapped = false;
         var verified = false;
+        var iisStopped = false;
         try
         {
             if (!OperatingSystem.IsWindows() && !AllowAnyOs)
@@ -150,7 +151,7 @@ public sealed class PhpUpdater(DataPaths paths, OperationLog log, IDownloader do
                 }
             });
 
-            StopUsers(r, folder, o.StopProcesses, ct);
+            CheckUsers(r, folder, o.StopProcesses, ct);
 
             Step(r, "Write access", ct, s =>
             {
@@ -208,18 +209,20 @@ public sealed class PhpUpdater(DataPaths paths, OperationLog log, IDownloader do
 
             Backup(r, folder, ct);
 
+            if (o.StopProcesses)
+            {
+                iisStopped = PauseIis(r, install, ct);
+                StopUsers(r, folder, ct);
+            }
+
             Step(r, "Replace", ct, s =>
             {
                 DeleteQuietly(oldDir);
-                Directory.Move(folder, oldDir);
-                try
+                // File by file: the folder itself is never renamed (IIS, a service or a console may hold it open),
+                // and a running php-cgi.exe or a loaded DLL can still be moved aside on the same volume.
+                if (SwapFiles(folder, newDir, oldDir) is { } error)
                 {
-                    Directory.Move(newDir, folder);
-                }
-                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-                {
-                    Directory.Move(oldDir, folder);
-                    throw Fail("The new version could not be put in place ({0}): the previous one stays.", ex.Message);
+                    throw Fail("The new version could not be put in place ({0}): the previous one stays.", error);
                 }
                 swapped = true;
                 s.Detail = T.T("new files in place; the previous ones are kept until the check passes");
@@ -232,8 +235,11 @@ public sealed class PhpUpdater(DataPaths paths, OperationLog log, IDownloader do
                 if (!started || version is null || version != target.Version)
                 {
                     log.Block(output);
-                    RollBack(folder, oldDir);
                     swapped = false;
+                    if (!RollBack(r, folder, oldDir))
+                    {
+                        throw Fail("The new PHP did not start or reports another version ({0}) and the previous version could not be put back: it is in {1}.", version?.Text ?? "?", oldDir);
+                    }
                     throw Fail("The new PHP did not start or reports another version ({0}): the previous version was put back.", version?.Text ?? "?");
                 }
                 verified = true;
@@ -278,8 +284,11 @@ public sealed class PhpUpdater(DataPaths paths, OperationLog log, IDownloader do
         {
             if (swapped && !verified)
             {
-                RollBack(folder, oldDir);
-                log.Warn("The previous version was put back.");
+                RollBack(r, folder, oldDir);
+            }
+            if (iisStopped)
+            {
+                ResumeIis(r);
             }
             DeleteQuietly(newDir);
             Finish(r);
@@ -293,14 +302,20 @@ public sealed class PhpUpdater(DataPaths paths, OperationLog log, IDownloader do
         ArgumentNullException.ThrowIfNull(install);
         var r = Start("remove", install, UpdateLevel.None, backup, initiator);
         var folder = Path.GetFullPath(install.Folder).TrimEnd(Path.DirectorySeparatorChar);
+        var iisStopped = false;
         try
         {
             if (!Directory.Exists(folder))
             {
                 throw Fail("The folder does not exist: {0}", folder);
             }
-            StopUsers(r, folder, stopProcesses, ct);
+            CheckUsers(r, folder, stopProcesses, ct);
             Backup(r, folder, ct);
+            if (stopProcesses)
+            {
+                iisStopped = PauseIis(r, install, ct);
+                StopUsers(r, folder, ct);
+            }
             Step(r, "Delete", ct, s =>
             {
                 var left = DeleteForGood(folder, schedule: true, r);
@@ -343,12 +358,17 @@ public sealed class PhpUpdater(DataPaths paths, OperationLog log, IDownloader do
         }
         finally
         {
+            if (iisStopped)
+            {
+                ResumeIis(r);
+            }
             Finish(r);
         }
         return r;
     }
 
-    private void StopUsers(PhpRun r, string folder, bool allowed, CancellationToken ct)
+    /// <summary>Early check (before downloading): in use and not allowed to stop them => nothing is done.</summary>
+    private void CheckUsers(PhpRun r, string folder, bool allowed, CancellationToken ct)
     {
         Step(r, "Processes using it", ct, s =>
         {
@@ -363,14 +383,80 @@ public sealed class PhpUpdater(DataPaths paths, OperationLog log, IDownloader do
             {
                 throw Fail("In use by: {0}. Stop them (Apache, IIS, PHP-FPM...) or allow PHPatcher to stop them.", names);
             }
-            foreach (var u in users)
-            {
-                processes.Stop(u);
-                r.StoppedProcesses.Add(Inv.F("{0} (pid {1})", u.Name, u.Id));
-            }
             s.Status = StepStatus.Warning;
-            s.Detail = T.F("stopped: {0}", names);
+            s.Detail = T.F("in use by {0}: they are stopped right before the files are replaced", names);
         });
+    }
+
+    /// <summary>
+    /// Right before the files change: stops what runs from the folder. A web server can start new php-cgi
+    /// processes at any moment (that is why IIS is paused first), so it is checked again a few times.
+    /// </summary>
+    private void StopUsers(PhpRun r, string folder, CancellationToken ct)
+    {
+        Step(r, "Stop the processes", ct, s =>
+        {
+            for (var round = 0; round < 5; round++)
+            {
+                var users = processes.Using(folder);
+                if (users.Count == 0)
+                {
+                    break;
+                }
+                foreach (var u in users)
+                {
+                    processes.Stop(u);
+                    r.StoppedProcesses.Add(Inv.F("{0} (pid {1})", u.Name, u.Id));
+                }
+                ct.WaitHandle.WaitOne(TimeSpan.FromSeconds(1));
+            }
+            var left = processes.Using(folder);
+            if (left.Count > 0)
+            {
+                s.Status = StepStatus.Warning;
+                log.Warn("Still in use by: {0}", string.Join(", ", left.Select(u => Inv.F("{0} (pid {1})", u.Name, u.Id))));
+            }
+            s.Detail = r.StoppedProcesses.Count == 0 ? T.T("none") : T.F("stopped: {0}", string.Join(", ", r.StoppedProcesses));
+        });
+    }
+
+    /// <summary>IIS starts php-cgi again on the next request: while the files change it is stopped (iisreset /stop).</summary>
+    private bool PauseIis(PhpRun r, PhpInstallation install, CancellationToken ct)
+    {
+        if ((install.FoundBy & FoundBy.Iis) == 0 || !OperatingSystem.IsWindows() && !AllowAnyOs)
+        {
+            return false;
+        }
+        var stopped = false;
+        Step(r, "Pause IIS", ct, s =>
+        {
+            var (ok, output) = processes.StopIis();
+            if (!ok)
+            {
+                throw Fail("IIS could not be stopped (iisreset /stop): {0}", output);
+            }
+            stopped = true;
+            s.Status = StepStatus.Warning;
+            s.Detail = T.T("IIS stopped while the files change; it is started again at the end");
+        });
+        return stopped;
+    }
+
+    private void ResumeIis(PhpRun r)
+    {
+        var (ok, output) = processes.StartIis();
+        if (ok)
+        {
+            log.Ok("IIS started again.");
+            r.Steps.Add(new StepRecord("Start IIS", StepStatus.Ok, 0, output));
+        }
+        else
+        {
+            var text = T.F("IIS could not be started again: run \"iisreset /start\" as administrator ({0}).", output);
+            r.Warnings.Add(text);
+            r.Steps.Add(new StepRecord("Start IIS", StepStatus.Failed, 0, output));
+            log.Text(LogKind.Error, text);
+        }
     }
 
     private void Backup(PhpRun r, string folder, CancellationToken ct)
@@ -473,20 +559,80 @@ public sealed class PhpUpdater(DataPaths paths, OperationLog log, IDownloader do
     private static List<string> RelativeFiles(string folder) =>
         [.. Directory.EnumerateFiles(folder, "*", new EnumerationOptions { RecurseSubdirectories = true, AttributesToSkip = FileAttributes.ReparsePoint }).Select(f => Path.GetRelativePath(folder, f))];
 
-    private static void RollBack(string folder, string oldDir)
+    /// <summary>Puts the previous files back (file by file, like the replacement). False if it could not.</summary>
+    private bool RollBack(PhpRun r, string folder, string oldDir)
     {
         if (!Directory.Exists(oldDir))
         {
-            return;
+            return true;
         }
         var failed = folder + ".phpatcher-failed";
         DeleteQuietly(failed);
-        if (Directory.Exists(folder))
+        if (SwapFiles(folder, oldDir, failed) is { } error)
         {
-            Directory.Move(folder, failed);
+            var text = T.F("The previous version could not be put back ({0}): its files are in {1}.", error, oldDir);
+            r.Warnings.Add(text);
+            log.Text(LogKind.Error, text);
+            return false;
         }
-        Directory.Move(oldDir, folder);
         DeleteQuietly(failed);
+        DeleteQuietly(oldDir);
+        log.Warn("The previous version was put back.");
+        return true;
+    }
+
+    /// <summary>
+    /// Moves every file of <paramref name="folder"/> to <paramref name="outgoing"/> and then every file of
+    /// <paramref name="incoming"/> into <paramref name="folder"/>, keeping the relative paths. The folder itself is
+    /// not renamed. If a file cannot be moved, everything moved so far goes back and the error is returned.
+    /// </summary>
+    internal static string? SwapFiles(string folder, string incoming, string outgoing)
+    {
+        var movedOut = new List<string>();
+        var movedIn = new List<string>();
+        try
+        {
+            foreach (var rel in RelativeFiles(folder))
+            {
+                MoveFile(Path.Combine(folder, rel), Path.Combine(outgoing, rel));
+                movedOut.Add(rel);
+            }
+            foreach (var rel in RelativeFiles(incoming))
+            {
+                MoveFile(Path.Combine(incoming, rel), Path.Combine(folder, rel));
+                movedIn.Add(rel);
+            }
+            return null;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            foreach (var rel in Enumerable.Reverse(movedIn))
+            {
+                TryMove(Path.Combine(folder, rel), Path.Combine(incoming, rel));
+            }
+            foreach (var rel in Enumerable.Reverse(movedOut))
+            {
+                TryMove(Path.Combine(outgoing, rel), Path.Combine(folder, rel));
+            }
+            return ex.Message;
+        }
+    }
+
+    private static void MoveFile(string from, string to)
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(to)!);
+        File.Move(from, to, overwrite: false);
+    }
+
+    private static void TryMove(string from, string to)
+    {
+        try
+        {
+            MoveFile(from, to);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+        }
     }
 
     private static void DeleteQuietly(string dir)

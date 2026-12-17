@@ -285,3 +285,14 @@ ExcludedFolders: "{0}" must be a folder name of the project root and is ignored.
 {0} = {1} must be a number of minutes from {2} to {3}: {4} is used.	{0} = {1} debe ser un numero de minutos de {2} a {3}: se usa {4}.
 {0} must be true or false: {1} is used.	{0} debe ser true o false: se usa {1}.
 {0} = "{1}" must be an https:// address: the default is used.	{0} = "{1}" debe ser una direccion https://: se usa la predeterminada.
+in use by {0}: they are stopped right before the files are replaced	en uso por {0}: se detienen justo antes de reemplazar los archivos
+Stop the processes	Detener los procesos
+Still in use by: {0}	Aun en uso por: {0}
+Pause IIS	Pausar IIS
+IIS could not be stopped (iisreset /stop): {0}	No se pudo detener IIS (iisreset /stop): {0}
+IIS stopped while the files change; it is started again at the end	IIS detenido mientras cambian los archivos; se vuelve a iniciar al final
+IIS started again.	IIS iniciado de nuevo.
+IIS could not be started again: run "iisreset /start" as administrator ({0}).	No se pudo volver a iniciar IIS: ejecuta "iisreset /start" como administrador ({0}).
+Start IIS	Iniciar IIS
+The new PHP did not start or reports another version ({0}) and the previous version could not be put back: it is in {1}.	El nuevo PHP no arranco o reporta otra version ({0}) y no se pudo restaurar la version anterior: esta en {1}.
+The previous version could not be put back ({0}): its files are in {1}.	No se pudo restaurar la version anterior ({0}): sus archivos estan en {1}.

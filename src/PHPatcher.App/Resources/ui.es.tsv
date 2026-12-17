@@ -45,7 +45,6 @@ Tools (composer.phar)	Herramientas (composer.phar)
 Notes	Notas
 Back up the current PHP (zip in PhpBackups) before replacing it - recommended	Respaldar el PHP actual (zip en PhpBackups) antes de reemplazarlo - recomendado
 Do not keep a copy: delete the current version for good (security)	No conservar copia: eliminar la versión actual definitivamente (seguridad)
-Stop the processes that use the folder (php-cgi, Apache...) if needed	Detener los procesos que usan la carpeta (php-cgi, Apache...) si hace falta
 PHP installations	Instalaciones de PHP
 Every PHP of this machine: check, update or remove the ones you choose.	Todos los PHP de este equipo: revisa, actualiza o elimina los que elijas.
 Installations found	Instalaciones encontradas
@@ -224,3 +223,4 @@ Nothing to update at the level {0}:	Nada que actualizar con el nivel {0}:
 Branch change {0} -> {1}: review php.ini and the third-party extensions; the applications must support it.	Cambio de rama {0} -> {1}: revisa php.ini y las extensiones de terceros; las aplicaciones deben soportarla.
 Built with {0}: install the latest Microsoft Visual C++ Redistributable ({1}) first.	Compilado con {0}: instala primero el Microsoft Visual C++ Redistributable más reciente ({1}).
 Not updated:	No se actualizan:
+Stop what uses the folder (php-cgi, Apache...) right before replacing it; IIS is paused meanwhile	Detener lo que usa la carpeta (php-cgi, Apache...) justo antes de reemplazarla; IIS se pausa mientras tanto

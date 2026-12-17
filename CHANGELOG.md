@@ -7,6 +7,12 @@
   none) and updates the status bar. The confirmation of "Update checked" lists each installation with
   "current -> target", the package and the branch / compiler change warnings; installations without a target
   are listed apart and left alone.
+- PHP update on a server with IIS: it failed with "The process cannot access the file because it is being used by
+  another process" because IIS started php-cgi again right after PHPatcher stopped it, and the whole folder was
+  renamed. Now the files are replaced one by one (the folder is never renamed; files in use are moved aside), the
+  processes are stopped right before the replacement instead of at the start, and with "stop processes" a PHP used
+  by IIS gets IIS paused (`iisreset /stop`) during the replacement and started again at the end, also when it
+  fails. If a file cannot be moved, everything goes back as it was.
 
 ## 0.1.0 (2026-12-17)
 

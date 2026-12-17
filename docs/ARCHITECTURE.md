@@ -43,12 +43,18 @@ Each step is logged with its name, result and time, and recorded in `summary.jso
 ## PHP updater (`PhpUpdater.Update`)
 
 Target version (releases.json, same thread safety and architecture; compiler change and branch change are
-warned) -> processes using the folder (stopped only if allowed) -> write access -> download (releases, then
-archives; SHA-256 checked) -> extract to `<folder>.phpatcher-new` -> carry the configuration (php.ini and every file
-the package does not bring; third-party extensions only within the same branch) -> backup zip (verified) or none
--> swap through `<folder>.phpatcher-old` -> run the new php (it must start and report the target version; otherwise
-the previous folder is put back) -> delete the previous version (files in use are scheduled for deletion at the
-next restart). The folder keeps its name and path, so web servers, IIS and PATH keep working.
+warned) -> processes using the folder (checked early: in use and not allowed to stop them => nothing is
+downloaded) -> write access -> download (releases, then archives; SHA-256 checked) -> extract to
+`<folder>.phpatcher-new` -> carry the configuration (php.ini and every file the package does not bring;
+third-party extensions only within the same branch) -> backup zip (verified) or none -> **pause IIS** (`iisreset
+/stop`, only for a PHP used by IIS and when the operator allows stopping processes; IIS would start php-cgi again
+on the next request) -> stop the processes that run from the folder (checked again until none is left) ->
+**replace file by file**: every current file is moved to `<folder>.phpatcher-old` and every new one into the
+folder. The folder itself is never renamed (IIS, a service or a console may hold it open; a running php-cgi.exe or
+a loaded DLL can still be moved aside on the same volume). If a file cannot be moved, everything moved so far goes
+back -> run the new php (it must start and report the target version; otherwise the previous files are put back
+the same way) -> delete the previous version (files in use are scheduled for deletion at the next restart) -> IIS
+is started again whatever happened. The folder keeps its name and path, so web servers, IIS and PATH keep working.
 
 ## Texts and language
 

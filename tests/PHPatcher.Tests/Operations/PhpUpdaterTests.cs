@@ -35,14 +35,14 @@ public sealed class PhpUpdaterTests : IDisposable
 
     private static readonly Initiator Who = new("tester", "PHPatcher tests", null, false);
 
-    private PhpInstallation Install(string version = "8.3.4", string compiler = "vs16")
+    private PhpInstallation Install(string version = "8.3.4", string compiler = "vs16", FoundBy foundBy = FoundBy.Path)
     {
         Directory.CreateDirectory(Path.Combine(Folder, "ext"));
         File.WriteAllText(Path.Combine(Folder, "php.exe"), "old " + version);
         File.WriteAllText(Path.Combine(Folder, "php.ini"), "memory_limit=512M");
         File.WriteAllText(Path.Combine(Folder, "ext", "php_curl.dll"), "old curl");
         File.WriteAllText(Path.Combine(Folder, "ext", "php_xdebug.dll"), "third party");
-        return new PhpInstallation(Folder, Path.Combine(Folder, "php.exe"), PackageVersion.Parse(version), new PhpBuild(false, "x64", compiler), PhpManager.Standalone, FoundBy.Path, null);
+        return new PhpInstallation(Folder, Path.Combine(Folder, "php.exe"), PackageVersion.Parse(version), new PhpBuild(false, "x64", compiler), PhpManager.Standalone, foundBy, null);
     }
 
     private PhpUpdater Updater(OperationLog log) =>
@@ -193,6 +193,96 @@ public sealed class PhpUpdaterTests : IDisposable
         Assert.StartsWith("windows.php.net ya no publica la rama 8.2", u.Preview(Install("8.2.1"), UpdateLevel.Patch, CancellationToken.None).Text, StringComparison.Ordinal);
     }
 
+    // IIS starts php-cgi again on every request: with "stop processes" it is paused around the replacement.
+    [Fact]
+    public void Iis_is_paused_around_the_replacement_and_started_again()
+    {
+        processes.Running.Add(new RunningProcess(10, "php-cgi", Path.Combine(Folder, "php-cgi.exe")));
+        var r = Update(Install(foundBy: FoundBy.Path | FoundBy.Iis), UpdateLevel.Patch, stop: true);
+        Assert.Equal(RunStatus.Succeeded, r.Status);
+        Assert.Equal(["stop", "start"], processes.Iis);
+        var names = r.Steps.Select(x => x.Name).ToList();
+        Assert.True(names.IndexOf("Backup") < names.IndexOf("Pause IIS"));
+        Assert.True(names.IndexOf("Pause IIS") < names.IndexOf("Stop the processes"));
+        Assert.True(names.IndexOf("Stop the processes") < names.IndexOf("Replace"));
+        Assert.Equal("Start IIS", names[^1]);
+        Assert.Equal("new 8.3.38", Read("php.exe"));
+    }
+
+    [Fact]
+    public void Iis_is_started_again_when_the_new_php_fails()
+    {
+        verifier.Fails = true;
+        var r = Update(Install(foundBy: FoundBy.Iis), UpdateLevel.Patch, stop: true);
+        Assert.Equal(RunStatus.Failed, r.Status);
+        Assert.Equal(["stop", "start"], processes.Iis);
+        Assert.Equal("old 8.3.4", Read("php.exe"));
+        NoLeftovers();
+    }
+
+    [Fact]
+    public void Iis_is_left_alone_without_permission_to_stop_processes()
+    {
+        var r = Update(Install(foundBy: FoundBy.Iis), UpdateLevel.Patch);
+        Assert.Equal(RunStatus.Succeeded, r.Status);
+        Assert.Empty(processes.Iis);
+    }
+
+    [Fact]
+    public void If_iis_cannot_be_stopped_nothing_changes()
+    {
+        processes.IisFails = true;
+        var r = Update(Install(foundBy: FoundBy.Iis), UpdateLevel.Patch, stop: true);
+        Assert.Equal(RunStatus.Failed, r.Status);
+        Assert.Contains("iisreset", r.Error, StringComparison.Ordinal);
+        Assert.Equal(["stop"], processes.Iis);
+        Assert.Equal("old 8.3.4", Read("php.exe"));
+        NoLeftovers();
+    }
+
+    [Fact]
+    public void The_folder_itself_is_kept_and_only_its_files_are_swapped()
+    {
+        var install = Install();
+        // An empty folder (upload_tmp_dir, sessions...) only survives if the folder itself is not renamed.
+        Directory.CreateDirectory(Path.Combine(Folder, "tmp"));
+        var r = Update(install, UpdateLevel.Patch);
+        Assert.Equal(RunStatus.Succeeded, r.Status);
+        Assert.True(Directory.Exists(Path.Combine(Folder, "tmp")));
+    }
+
+    // Windows: a file opened without sharing cannot be moved; everything moved so far goes back.
+    [SkippableFact]
+    public void A_locked_file_rolls_the_swap_back()
+    {
+        Skip.IfNot(OperatingSystem.IsWindows());
+        var install = Install();
+        using (new FileStream(Path.Combine(Folder, "php.ini"), FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            var r = Update(install, UpdateLevel.Patch);
+            Assert.Equal(RunStatus.Failed, r.Status);
+        }
+        Assert.Equal("old 8.3.4", Read("php.exe"));
+        Assert.Equal("memory_limit=512M", Read("php.ini"));
+        Assert.Equal("old curl", Read("ext", "php_curl.dll"));
+        NoLeftovers();
+    }
+
+    [Fact]
+    public void Swap_files_moves_both_ways()
+    {
+        var a = Path.Combine(root, "a");
+        var b = Path.Combine(root, "b");
+        Directory.CreateDirectory(Path.Combine(a, "ext"));
+        Directory.CreateDirectory(b);
+        File.WriteAllText(Path.Combine(a, "ext", "x.dll"), "old");
+        File.WriteAllText(Path.Combine(b, "y.dll"), "new");
+        Assert.Null(PhpUpdater.SwapFiles(a, b, Path.Combine(root, "out")));
+        Assert.True(File.Exists(Path.Combine(a, "y.dll")));
+        Assert.False(File.Exists(Path.Combine(a, "ext", "x.dll")));
+        Assert.Equal("old", File.ReadAllText(Path.Combine(root, "out", "ext", "x.dll")));
+    }
+
     [SkippableFact]
     public void Outside_windows_php_folders_are_not_replaced()
     {
@@ -259,5 +349,21 @@ public sealed class PhpUpdaterTests : IDisposable
         public IReadOnlyList<RunningProcess> Using(string folder) => [.. Running.Where(p => !Stopped.Contains(p.Id))];
 
         public void Stop(RunningProcess process) => Stopped.Add(process.Id);
+
+        public List<string> Iis { get; } = [];
+
+        public bool IisFails { get; set; }
+
+        public (bool Ok, string Output) StopIis()
+        {
+            Iis.Add("stop");
+            return (!IisFails, IisFails ? "access denied" : "Internet services successfully stopped");
+        }
+
+        public (bool Ok, string Output) StartIis()
+        {
+            Iis.Add("start");
+            return (true, "Internet services successfully started");
+        }
     }
 }

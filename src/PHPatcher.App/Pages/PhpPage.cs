@@ -26,7 +26,7 @@ internal sealed class PhpPage : Page
     private readonly LevelPicker level;
     private readonly RadioButton backup = Make.Radio(S("Back up the current PHP (zip in PhpBackups) before replacing it - recommended"), true);
     private readonly RadioButton noBackup = Make.Radio(S("Do not keep a copy: delete the current version for good (security)"));
-    private readonly CheckBox stopProcesses = Make.Check(S("Stop the processes that use the folder (php-cgi, Apache...) if needed"));
+    private readonly CheckBox stopProcesses = Make.Check(S("Stop what uses the folder (php-cgi, Apache...) right before replacing it; IIS is paused meanwhile"));
     private readonly Label adminNote = Make.Note(string.Empty, Theme.WarningColor);
     private readonly LogView log = new();
     private readonly Button update;
